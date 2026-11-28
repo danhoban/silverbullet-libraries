@@ -21,6 +21,7 @@ Pick one in Configuration → Appearance → Theme, or with ${widgets.commandBut
 
 What it colors:
 * **Headings** in a rainbow: red, yellow, green, cyan, blue and magenta for levels 1 to 6, each a clear step smaller than the one above, with space above and a fading rule under levels 1 and 2.
+* **Lists** slightly indented, with larger orange bullets and more room between bullet and text.
 * **Italic** text in cyan; ==highlights== in a soft yellow.
 * **Links** in magenta, missing pages in orange, URLs in cyan.
 * **Hashtags** as soft magenta pills.
@@ -139,6 +140,22 @@ html[data-sb-theme*="/danhoban/Themes/TokyoNight/"] #sb-main .cm-editor {
   .sb-line-h6 { font-size: 1em;    padding-top: 0.4em; }
   .sb-line-h1, .sb-line-h2 {
     background: linear-gradient(to right, color-mix(in srgb, var(--editor-heading-color) 55%, transparent), transparent 85%) left bottom / 100% 1px no-repeat;
+  }
+}
+
+/* Lists: a slightly indented list, wider bullet/number columns (which
+   widens the gap to the text and each nesting step), and a larger bullet,
+   scaled in place so it doesn't move the text. .cm-list-bullet is not a
+   stable selector. */
+html[data-sb-theme*="/danhoban/Themes/TokyoNight/"] #sb-main .cm-editor {
+  .sb-line-li {
+    --editor-column: 1.05ch;
+    margin-left: 0.5em;
+  }
+  .cm-list-bullet {
+    display: inline-block;
+    transform: scale(1.6);
+    transform-origin: center;
   }
 }
 
