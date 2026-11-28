@@ -20,8 +20,8 @@ files:
 Pick one in Configuration → Appearance → Theme, or with ${widgets.commandButton("Theme: Select")}. ${widgets.commandButton("Theme: Toggle Light/Dark")} switches between a dark variant and Day.
 
 What it colors:
-* **Headings** in a rainbow: red, yellow, green, cyan, blue and magenta for levels 1 to 6.
-* **Bold and italic** text in cyan; ==highlights== in a soft yellow.
+* **Headings** in a rainbow: red, yellow, green, cyan, blue and magenta for levels 1 to 6, each a clear step smaller than the one above, with space above and a fading rule under levels 1 and 2.
+* **Italic** text in cyan; ==highlights== in a soft yellow.
 * **Links** in magenta, missing pages in orange, URLs in cyan.
 * **Hashtags** as soft magenta pills.
 * **Code** in the Tokyo Night syntax colors on a darker panel.
@@ -123,9 +123,28 @@ html[data-sb-theme*="/danhoban/Themes/TokyoNight/"] #sb-main .cm-editor .sb-line
 html[data-sb-theme*="/danhoban/Themes/TokyoNight/"] #sb-main .cm-editor .sb-line-h5 { --editor-heading-color: var(--tokyonight-blue); }
 html[data-sb-theme*="/danhoban/Themes/TokyoNight/"] #sb-main .cm-editor .sb-line-h6 { --editor-heading-color: var(--tokyonight-magenta); }
 
-/* Bold and italic in cyan. .sb-strong and .sb-emphasis are not on
-   SilverBullet's list of stable selectors, so this may need updating. */
-html[data-sb-theme*="/danhoban/Themes/TokyoNight/"] #sb-main .cm-editor .sb-strong,
+/* A clear size scale, space above each heading, and a fading rule under
+   h1 and h2, so heading levels are easy to tell apart. Spacing is padding,
+   not margin: margins on editor lines break click positions. */
+html[data-sb-theme*="/danhoban/Themes/TokyoNight/"] #sb-main .cm-editor {
+  .sb-line-h1, .sb-line-h2, .sb-line-h3, .sb-line-h4, .sb-line-h5, .sb-line-h6 {
+    line-height: 1.3;
+    padding-bottom: 0.15em;
+  }
+  .sb-line-h1 { font-size: 2em;    padding-top: 0.8em; }
+  .sb-line-h2 { font-size: 1.6em;  padding-top: 0.75em; }
+  .sb-line-h3 { font-size: 1.3em;  padding-top: 0.6em; }
+  .sb-line-h4 { font-size: 1.15em; padding-top: 0.5em; }
+  .sb-line-h5 { font-size: 1.05em; padding-top: 0.4em; }
+  .sb-line-h6 { font-size: 1em;    padding-top: 0.4em; }
+  .sb-line-h1, .sb-line-h2 {
+    background: linear-gradient(to right, color-mix(in srgb, var(--editor-heading-color) 55%, transparent), transparent 85%) left bottom / 100% 1px no-repeat;
+  }
+}
+
+/* Italic in cyan. Bold keeps the text color, so a bold line can't be
+   mistaken for a (cyan) h4. .sb-emphasis is not on SilverBullet's list of
+   stable selectors, so this may need updating. */
 html[data-sb-theme*="/danhoban/Themes/TokyoNight/"] #sb-main .cm-editor .sb-emphasis {
   color: var(--tokyonight-cyan);
 }
