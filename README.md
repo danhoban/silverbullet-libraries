@@ -17,6 +17,7 @@ Then install any library below from the list. To install a single library withou
 | Library | What it is | URI |
 |---------|------------|-----|
 | [Tokyo Night](Library/danhoban/Themes/TokyoNight.md) | Tokyo Night themes: Night, Storm, Moon (dark) and Day (light) | `github:danhoban/silverbullet-libraries@main/Library/danhoban/Themes/TokyoNight.md` |
+| [Frontmatter Collapse](Library/danhoban/Editor/FrontmatterCollapse.md) | Collapses the frontmatter form to a one-line bar that opens on hover | `github:danhoban/silverbullet-libraries@main/Library/danhoban/Editor/FrontmatterCollapse.md` |
 
 ## Layout
 
@@ -27,6 +28,8 @@ Library/
   Repository/
     danhoban.md                 # repository index (#meta/repository), lists every library
   danhoban/                     # namespace: everything installs under Library/danhoban/
+    Editor/
+      FrontmatterCollapse.md    # single-page library: docs + space-style
     Themes/
       TokyoNight.md             # library page (meta/library): docs + shared space-style
       TokyoNight/
